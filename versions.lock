@@ -1,0 +1,8 @@
+{
+  "comment": "Reference versions this server was developed and smoke-tested against (2026-12-10, daily build). server_info compares live versions against these; mismatches are warnings (daily-build drift), not failures. The openshot-cli contract is experimental - unexpected JSON shapes raise contract_drift.",
+  "openshot_qt": "4.1.1",
+  "libopenshot": "1.1.1",
+  "ffmpeg": "8.0.1",
+  "python": "3.14",
+  "fastmcp": "4.2.8"
+}
