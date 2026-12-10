@@ -83,6 +83,7 @@ timeline/clips/transitions, text, effects, keyframes, batch/history/operations, 
 previews) + 8 composites (`transcribe`, `captions_add`, `beat_sync_cuts`, `short_form_assemble`,
 `assemble_from_transcript`, `batch_export_projects`, `motion_overlay_import`, `motion_render`).
 Tests green: `pytest` = 3 integration suites (smoke, all core wrappers, composites) against real
-headless sessions. Project plan with finished/pending milestones:
-[`docs/PROJECT-PLAN.md`](docs/PROJECT-PLAN.md). Phase 5 (soak tests, CI, packaging, optional HTTP
-transport) is pending.
+headless sessions, plus a soak test (`pytest -o addopts="" -m soak`: 250+ edits + checkpoint saves +
+export + process-leak check in one session). CI via `bitbucket-pipelines.yml` (default: integration
+tests + wheel build; custom `soak` pipeline). v0.2.0 — see `CHANGELOG.md`. Project plan with
+finished/pending milestones: [`docs/PROJECT-PLAN.md`](docs/PROJECT-PLAN.md).

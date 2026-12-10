@@ -4,13 +4,22 @@ build-backend = "hatchling.build"
 
 [project]
 name = "openshot-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server giving AI agents programmatic control of OpenShot 4.1+ via the openshot-cli JSON command surface"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "openshot-mcp contributors" }]
 keywords = ["mcp", "openshot", "video", "ai-agents", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Software Development :: Libraries",
+]
 dependencies = [
     "fastmcp>=2.0",
 ]
@@ -37,5 +46,7 @@ packages = ["src/openshot_mcp"]
 [tool.pytest.ini_options]
 markers = [
     "integration: spins a real headless OpenShot session (needs openshot-cli + ffmpeg)",
+    "soak: long-running soak test; skipped by default, run with -o addopts='' -m soak",
 ]
+addopts = "-m 'not soak'"
 testpaths = ["tests"]

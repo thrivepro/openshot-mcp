@@ -38,7 +38,11 @@ effect with SRT in `caption_text` / srt_file), `beat_sync_cuts` (ported MIT beat
 (vertical profile + beat-sync + title + optional captions + save .osp + validate + export, one call),
 `assemble_from_transcript` (filler/silence cut list → atomic batch + chapters), `batch_export_projects`,
 `motion_overlay_import`, `motion_render` (allowlisted sidecar via `OPENSHOT_MCP_MOTION_DIR`).
-90 tools total; `pytest` 3/3 green. Project plan: `docs/PROJECT-PLAN.md`. Next: Phase 5 hardening.
+90 tools total; `pytest` 3/3 green. **Phase 5 done (2026-12-10):** soak test (250+ edits + checkpoint
+saves + export + leak check in one headless session, `pytest -o addopts="" -m soak`), Bitbucket
+Pipelines CI, v0.2.0 packaging (CHANGELOG, classifiers, wheel build verified), example motion
+sidecar (`examples/motion-sidecar/`), spec 07 for optional HTTP transport. Project plan:
+`docs/PROJECT-PLAN.md`. Backlog: PyPI publish (manual), HTTP mode implementation.
 
 ## 0. Verified on this machine today (2026-12-10)
 

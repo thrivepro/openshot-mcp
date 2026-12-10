@@ -41,7 +41,7 @@ composite tools.
 | 2 | Timeline editing | clips (add/set/adjust/split/fade/motion/look/speed/repeat/waveform/remove), transitions, text, effects, keyframes (full op set), `edit_*`, `history_*`, `operation_*`, timeline views/images | ✅ done |
 | 3 | Export | presets/capabilities/validate/start/status/list, async jobs, per-job profiles, frame ranges, no-overwrite | ✅ done |
 | 4 | Composites | `transcribe`, `captions_add` (text_clips/caption_effect/srt_file), `beat_sync_cuts`, `short_form_assemble`, `assemble_from_transcript`, `batch_export_projects`, `motion_overlay_import`, `motion_render` | ✅ done |
-| 5 | Hardening & distribution | soak tests (long sessions), CI, PyPI/packaging, README polish, optional streamable-HTTP transport, example sidecar `templates.json`, docs for Remotion skills workflow | ⬜ pending |
+| 5 | Hardening & distribution | soak test (250+ edits + checkpoint saves + export + process-leak check in one session), Bitbucket Pipelines CI (default: integration + wheel build; custom `soak` pipeline), packaging (classifiers, CHANGELOG, v0.2.0, wheel build verified), example sidecar `examples/motion-sidecar/` (Pillow renderer + templates.json + Remotion variant), spec 07 (optional streamable-HTTP; spec-only) | ✅ done (PyPI publish itself is a manual step; HTTP mode implemented only as spec) |
 
 **Tool count: 90 MCP tools** (82 core + 8 composites). Tests: **3/3 suites green** —
 `test_smoke` (end-to-end: session→import→clip→text→keyframe→validate→export MP4→save→stop),
@@ -59,9 +59,11 @@ end-to-end export/batch export/motion overlay/motion_render error path).
 - [x] Motion graphics: native animated text/effects/keyframes + code-first sidecar overlays (`motion_overlay_import`, optional `motion_render`)
 - [x] Agent visual loop: timeline/file thumbnails & contact sheets as MCP image content
 - [x] Safety: atomic batches with dry-run + revisions, undo/redo, timeout-safe retries via operation IDs, no-overwrite outputs, path allowlist, private credential registry, contract-drift errors
-- [ ] Long-headless-session soak benchmarks (no published data exists — we generate our own)
-- [ ] CI + packaging/distribution
-- [ ] Optional remote/streamable-HTTP mode
+- [x] Long-headless-session soak benchmark (no published data existed — `tests/test_soak.py` generates ours: 250+ edits, checkpoint saves, export, leak check; CI custom pipeline)
+- [x] CI (`bitbucket-pipelines.yml`) + packaging (v0.2.0, CHANGELOG, classifiers, wheel build verified in CI)
+- [x] Example motion sidecar (`examples/motion-sidecar/`)
+- [ ] Optional remote/streamable-HTTP mode (spec 07 written; implementation pending)
+- [ ] Publish to PyPI (manual, needs credentials)
 
 ## How to run
 
@@ -91,10 +93,9 @@ Recommended agent flow: `server_info` → `session_start`/`session_adopt` → `p
 3. **Codec/GPU variance** — `export_validate` before renders; explicit `--encoder software` fallback.
 4. **faster-whisper/PyAV pin** — `av<17` pinned in `[composites]` (PyAV 17+ removed `metadata_errors`).
 
-## Next up (Phase 5, in priority order)
+## Next up (post-Phase-5 backlog, in priority order)
 
-1. Soak test: 200+ edits + 10-min export in one session, checkpoint saves, leak check
-2. CI (GitHub/Bitbucket pipelines): install + `pytest` on release & daily builds
-3. Packaging: PyPI release, version bump, changelog
-4. Example sidecar project (`examples/motion-sidecar/` with Remotion `templates.json`)
-5. Optional streamable-HTTP transport spec (auth + registry isolation)
+1. Publish v0.2.0 to PyPI (manual step: `python -m build && twine upload`)
+2. Implement spec 07 (streamable-HTTP transport) when a shared render box is needed
+3. Expand `examples/motion-sidecar/` into a real Remotion project template
+4. Watch the daily-build contract: rerun `server_info` + full pytest on each OpenShot upgrade; `versions.lock` bumps with each tested release

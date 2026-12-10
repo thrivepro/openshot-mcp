@@ -1,0 +1,23 @@
+# CI for openshot-mcp. Default pipeline runs the fast suites; the `soak` custom pipeline
+# runs the long-session soak test on demand.
+image: ubuntu:26.04
+
+pipelines:
+  default:
+    - step:
+        name: install + pytest (integration, no soak)
+        script:
+          - apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 python3-venv python3-pip ffmpeg openshot-qt
+          - python3 -m venv .venv
+          - .venv/bin/pip install -q -e ".[dev,composites]"
+          - QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q
+          - .venv/bin/pip wheel --no-deps -q -w /tmp/wheelcheck . && ls /tmp/wheelcheck
+  custom:
+    soak:
+      - step:
+          name: soak (long headless session, 250+ edits + export + leak check)
+          script:
+            - apt-get update -qq && apt-get install -y -qq --no-install-recommends python3 python3-venv python3-pip ffmpeg openshot-qt procps
+            - python3 -m venv .venv
+            - .venv/bin/pip install -q -e ".[dev,composites]"
+            - QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q -o addopts="" -m soak

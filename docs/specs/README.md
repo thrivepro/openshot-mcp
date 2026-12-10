@@ -18,6 +18,7 @@ findings live in
 | 04 | [Export](./04-export.md) | Presets, capabilities, validate, async jobs, per-job profiles, frame ranges, no-overwrite rules |
 | 05 | [Composite workflows](./05-composites.md) | `transcribe`, `captions_add`, `beat_sync_cuts`, `short_form_assemble`, `assemble_from_transcript`, `batch_export_projects`, motion-graphics overlay tools |
 | 06 | [Testing & ops](./06-testing-and-ops.md) | Version pinning, smoke suite, pytest, soak tests, security model, agent-host wiring, logging |
+| 07 | [Remote HTTP transport](./07-remote-http-transport.md) | **Spec only — not implemented.** Optional streamable-HTTP mode: auth, per-token session-registry isolation, limits |
 
 ## Ground rules (apply to every spec)
 

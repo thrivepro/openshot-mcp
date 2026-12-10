@@ -1,0 +1,4 @@
+{
+  "lower-third": ["python3", "render_lower_third.py", "{output}", "{props_file}"],
+  "intro-remotion": ["npx", "remotion", "render", "src/index.tsx", "{output}", "--props={props_file}"]
+}
