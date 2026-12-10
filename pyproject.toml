@@ -17,8 +17,10 @@ dependencies = [
 
 [project.optional-dependencies]
 # Composite workflows (transcribe/captions/beat-sync) — imported lazily, core works without them.
+# av is pinned <17: faster-whisper 1.2.1 passes metadata_errors= to av.open, removed in PyAV 17+.
 composites = [
     "faster-whisper>=1.0",
+    "av>=14,<17",
     "librosa>=0.10",
     "Pillow>=10",
 ]

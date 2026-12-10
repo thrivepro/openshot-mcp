@@ -78,8 +78,11 @@ an agent: `server_info` → `session_start` (or `session_adopt`) → `project_ge
 
 ## Status
 
-Phases 0–3 implemented: **82 tools** (lifecycle, project, profiles, media, timeline/clips/transitions,
-text, effects, keyframes, batch/history/operations, export, image previews). Tests green
-(`pytest`: end-to-end smoke + full wrapper exercise against a real headless session). Composites
-(short-form / long-form / captions / motion graphics) are specced in
-[`docs/specs/05-composites.md`](docs/specs/05-composites.md) and land next.
+Phases 0–4 implemented: **90 tools** — 82 core (lifecycle, project, profiles, media,
+timeline/clips/transitions, text, effects, keyframes, batch/history/operations, export, image
+previews) + 8 composites (`transcribe`, `captions_add`, `beat_sync_cuts`, `short_form_assemble`,
+`assemble_from_transcript`, `batch_export_projects`, `motion_overlay_import`, `motion_render`).
+Tests green: `pytest` = 3 integration suites (smoke, all core wrappers, composites) against real
+headless sessions. Project plan with finished/pending milestones:
+[`docs/PROJECT-PLAN.md`](docs/PROJECT-PLAN.md). Phase 5 (soak tests, CI, packaging, optional HTTP
+transport) is pending.

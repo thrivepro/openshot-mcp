@@ -30,7 +30,15 @@ remaining Spec 01 core wrappers implemented — profiles, clip fade/motion/look/
 adjust/waveform, transitions, effects, full keyframe ops, edit apply/bulk/select, history, operations,
 timeline/file image previews (MCP ImageContent) — 82 tools total; `pytest` green (smoke + wrappers).**
 Note: this 4.1.1 daily lacks `project collect` and `file properties` from the 4.1.0 guide, so those two
-are not wrapped. Next: Phase 4 composites per `docs/specs/05-composites.md`.
+are not wrapped. **Phase 4 done (2026-12-10): all 8 composites from `docs/specs/05-composites.md`
+implemented** — `transcribe` (faster-whisper; PyAV pinned `<17` because faster-whisper 1.2.1 passes
+`metadata_errors=` to `av.open`, removed in PyAV 17+), `captions_add` (text_clips / native Caption
+effect with SRT in `caption_text` / srt_file), `beat_sync_cuts` (ported MIT beat grid from
+`alecray/openshot-mcp` `grid.py` — see `NOTICE` — verified at explicit 120 BPM), `short_form_assemble`
+(vertical profile + beat-sync + title + optional captions + save .osp + validate + export, one call),
+`assemble_from_transcript` (filler/silence cut list → atomic batch + chapters), `batch_export_projects`,
+`motion_overlay_import`, `motion_render` (allowlisted sidecar via `OPENSHOT_MCP_MOTION_DIR`).
+90 tools total; `pytest` 3/3 green. Project plan: `docs/PROJECT-PLAN.md`. Next: Phase 5 hardening.
 
 ## 0. Verified on this machine today (2026-12-10)
 

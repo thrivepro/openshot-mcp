@@ -1,8 +1,10 @@
 # openshot-mcp — Specs Index
 
-Status: **draft for review (2026-12-10)**. These specs guide implementation of `openshot-mcp`, a thin MCP
-server (Python + FastMCP, stdio) that gives AI agents programmatic control of OpenShot 4.1+ via its
-`openshot-cli` JSON command surface. Strategy and verified environment findings live in
+Status: **implemented through Spec 05 (2026-12-10)**; Spec 06 partially (smoke/pytest done, soak + CI
+pending — see [PROJECT-PLAN.md](../PROJECT-PLAN.md)). These specs guided the implementation of
+`openshot-mcp`, a thin MCP server (Python + FastMCP, stdio) that gives AI agents programmatic control
+of OpenShot 4.1+ via its `openshot-cli` JSON command surface. Strategy and verified environment
+findings live in
 [`../../OpenShot video automation options.md`](../../OpenShot\ video\ automation\ options.md).
 
 ## Reading order
